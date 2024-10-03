@@ -1,4 +1,5 @@
 * [Home](https://github.com/wneessen/go-mail/wiki)
+* [Code Reference](https://pkg.go.dev/github.com/wneessen/go-mail)
 * [Getting Started](https://github.com/wneessen/go-mail/wiki/Getting-started)
   * [Requirements](https://github.com/wneessen/go-mail/wiki/Getting-started#requirements)
   * [Installation](https://github.com/wneessen/go-mail/wiki/Getting-started#installation)
