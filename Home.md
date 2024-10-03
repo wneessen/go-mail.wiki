@@ -4,14 +4,6 @@
 
 Welcome to the go-mail wiki. On the following pages we provide some insights and documentation to go-mail.
 
-## Table of contents
-
-* <a href="#what">What is go-mail?</a>
-* <a href="#purpose">What is go-mail for?</a>
-* <a href="#features">What features does go-mail's have?</a>
-
-<a name="what" />
-
 ## What is go-mail?
 
 go-mail is an easy to use Go library for formating and sending mails. go-mail follows idiomatic Go style and best practice. It has a small dependency footprint by mainly relying on the Go Standard Library and the Go extended packages. It combines a lot of functionality from the standard library to give easy and convenient access to mail and SMTP related tasks. It works like a programatic email client and provides lots of methods and functionalities you would consider standard in a MUA.
@@ -19,15 +11,11 @@ go-mail is an easy to use Go library for formating and sending mails. go-mail fo
 #### History of go-mail
 The main idea of this package was to provide a simple interface for sending mails to mail service I built, which allows to send mails with JavaScript on static websites ([JS-Mailer](https://github.com/wneessen/js-mailer)). I initially used [go-mail/mail](https://github.com/go-mail/mail) but I quickly realized that some crucial features were missing and I really disliked some design decisions. So one weekend in March of 2022, I sat down and worked on the first version of go-mail and commited into this repository. Meanwhile go-mail has grown a lot and is probably the Go mail package with the most features.
 
-<a name="purpose" />
-
 ## What is go-mail for?
 
 go-mail acts as mail client for your Go programs. The Go standard library provides `net/smtp` which allows very low-level and basic SMTP operations. In other words, it takes the communication with the SMTP server of your hands but it leaves everything else to the user. This is where go-mail comes in. We use `net/smtp` ourselves (even though we forked and extended it a lot) and add a MUA-like layer on top. We handle stuff like encodings, headers, attachments, etc. for you.
 
 So, if you write a application or library in Go and you are required to create and/or send mails, go-mail is for you! We've seperated the SMTP client from the mail message, which allows you to generate mails even if you are not planning to send them out (i. e. you need RFC compliant EML files).
-
-<a name="features" />
 
 ## What features does go-mail's have?
 
