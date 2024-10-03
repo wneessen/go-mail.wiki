@@ -4,3 +4,5 @@
   * [Installation](https://github.com/wneessen/go-mail/wiki/Getting-started#installation)
   * [Sending your frist mail](https://github.com/wneessen/go-mail/wiki/Getting-started#sending-your-first-mail)
 * [Security](https://github.com/wneessen/go-mail/wiki/Security)
+* [Community Guide](https://github.com/wneessen/go-mail/wiki/Community-Guide)
+  * [Resources](https://github.com/wneessen/go-mail/wiki/Community-Guide#resources)

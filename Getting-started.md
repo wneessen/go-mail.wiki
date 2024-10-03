@@ -1,128 +1,124 @@
 ## Table of contents
 
-* [Requirements](#requirements)
-* [Installation](#installation)
-* [Sending your first mail](#sending-your-first-mail)
-  * [Create a new message](#create-a-new-message)
-  * [Delivering the message](#delivering-the-message)
-  * [Conclusion](#conclusion)
-  * [Full example code](#full-example-code)
+* [Resources](#resources)
+  * [Code of Conduct](#code-of-conduct)
+* [Contributing](#contributing)
+  * [Developing new features](#developing-new-features)
+  * [Fixing bugs](#fixing-bugs)
+  * [Testing](#testing)
+  * [Documentation](#documentation)
+  * [Support](#support)
+* [Merch](#merch)
 
+## Resources
 
-## Requirements
+### Code of Conduct
 
-go-mail requires a working Go installation. Currently we require at least Go 1.16, but since the Go team only maintains the last two releases, it is advised to use the latest Go release available on the [Go Downloads page](https://go.dev/dl/).
+In our community, we follow our [Code of Conduct](https://github.com/wneessen/go-mail/blob/main/CODE_OF_CONDUCT.md) and
+ask everybody who likes to participate to act accordingly.
 
-## Installation
+### Support- and announcement channels
 
-go-mail can be installed using the Go module installation mechanism via the `go get` command.
+* [Mastodon](https://s.pebcak.de/@go_mail/): Follow us on Mastodon to receive recent news about go-mail
+* [go-mail discussion forum](https://github.com/wneessen/go-mail/discussions): Receive announcements and
+  start discussions about go-mail.
+* [Github issues](https://github.com/wneessen/go-mail/issues): If you have a bug to report or feature to request, please
+  use GitHub issues. Please respect the rules specified in each repository's issue template.
+* [Discord](https://discord.gg/ysQXkaccXk): A place for go-mail devs and users to meet and chat in real time.
+* [Slack](https://gophers.slack.com): In case you prefer Slack over Discord.
 
-To install the latest version of go-mail, enter your project folder and simply import the module by issuing the following command:
+## Contributing
 
-```bash
-$ go get github.com/wneessen/go-mail
-```
+go-mail is an open-source, community-driven project. We welcome anyone to join us in contributing to the project. This
+guide is aimed at anyone wishing to get familiar with the project and the development processes.
 
-Please keep in mind, that go-mail is a package and not a standalone application. There will be no `go-mail` application for you to execute.
+### Developing New Features
 
-## Sending your first mail
+We are always keen to add features to go-mail. The process for adding new features are as follows:
 
-go-mail consists of two main components. The [`Msg`](https://pkg.go.dev/github.com/wneessen/go-mail#Msg) type, which represents the mail message and the [`Client`](https://pkg.go.dev/github.com/wneessen/go-mail#Client) type which takes care of the mail delivery via a SMTP service.
+* Check the [issue section on Github](https://github.com/wneessen/go-mail/issues) for available issues with the "TODO"
+  or "help wanted" tag
+* If no open "TODO"/"help wanted" issue is found or the feature you have in mind is not covered, please open a proposal
+  issue for that specific feature and wait for the "OK" from the project maintainers
+* Before developing, check that the issue includes the following information:
+  * The purpose of the enhancement
+  * What is out of scope for the enhancement
+* If the issue does not include this information, feel free to request the information from the person who opened the
+  issue. Sometimes placeholder issues are created and require more details
+* Comment on the issue stating if you wish to develop the feature
+* Clone the repository and create a branch with the format `feature/<issue_number>_<issue_title>`
+* New features often require documentation so please ensure you have also added or updated the documentation as part of
+  the changes
+* Please make sure that your code has the required test coverage
+* Once the feature is ready for testing, create a draft PR. Please ensure the PR description has the test scenarios and
+  test cases listed with checkmarks, so that others can know what still needs to be tested
+* Once all the testing is completed, please update the status of the PR from draft and leave a message
 
-### Create a new message
+> [!IMPORTANT]
+> Any PRs opened without a corresponding issue might get rejected.
 
-First let's create a new `Msg` using the `NewMsg()` method and assign a sender address as well as a recipient address.
+### Fixing bugs
 
-```go
-package main
+The process for fixing bugs are as follows:
 
-import (
-	"log"
+* Check the [Github issues](https://github.com/wneessen/go-mail/issues) and select a bug to fix
+* Before developing, check that the issue includes the following information:
+  * The scope of the issue including platforms affected
+  * The steps to reproduce. Sometimes bugs are opened that are not go-mail issues and the onus is on the reporter to prove
+    that it is a go-mail issue with a minimal reproducible example
+* If the issue does not include this information, feel free to request the information from the person who opened the
+  issue
+* Comment on the issue stating you wish to develop a fix
+* Clone the repository and create a branch with the format `bugfix/<issue_number>_<issue_title>`
+* Once the fix is ready for testing, create a draft PR. Please ensure the PR description has the test scenarios and test
+  cases listed with checkmarks, so that others can know what still needs to be tested
+* Once all the testing is completed, please update the status of the PR from draft and leave a message.
 
-	"github.com/wneessen/go-mail"
-)
+> [!NOTE]
+> There is nothing stopping you from opening a issue and working on it yourself, but please be aware that all bugfixes 
+> should be discussed as the approach may have unintended side effects.
 
-func main() {
-	message := mail.NewMsg()
-	if err := message.From("toni.sender@example.com"); err != nil {
-		log.Fatalf("failed to set From address: %s", err)
-	}
-	if err := message.To("tina.recipient@example.com"); err != nil {
-		log.Fatalf("failed to set To address: %s", err)
-	}
-}
-```
+> [!IMPORTANT]
+> Any PRs opened without a corresponding issue might get rejected.
 
-In this little code snippet, first and foremost we import go-mail into our project (see the `import` statement). Next we create a new message using the `mail.NewMsg()` method. In the following lines, we use the `From()` and `To()` methods to set the sender and recipient addresses for our `Msg`. Since go-mail makes sure that you are providing valid mail addresses, we return an `error`. This way we can make sure that the provided address is accepted by go-mail and will not cause problems later on.
+### Testing
 
-Next we want to set a subject line for our message and fill the mail body with some content.
+Testing is vitally important to ensure quality in the project. There are a couple of scenarios where testing can really
+help the project:
 
-```go
-	message.Subject("This is my first mail with go-mail!")
-	message.SetBodyString(mail.TypeTextPlain, "Do you like this mail? I certainly do!")
-```
+* Testing if a bug is reproducible on your local system
+* Testing PRs to ensure that they work correctly
 
-We use the `Subject()` method to add a subject line to our `Msg` and then use `SetBodyString()` to set a simple string as our message body. The first argument for `SetBodyString()` is a content type. In our example the `mail.TypeTextPlain` basically represents a `text/plain` content type - meaning a plain text mail body.
+If you chose to test if someone's bug report is reproducible on your local system, then feel free to add a comment on
+the issue confirming this with the output of your test program.
 
-### Delivering the message
+To test PRs, choose a PR to test and check if the PR description has the testing scenarios listed. If not, please ask
+the person who opened the PR to provide that list. Once you have determined a valid test scenario, please report your
+findings on the PR.
 
-Now that we have our very basic mail message ready, let's bring it on its way and deliver it via SMTP. For this we'll use the `Client`, which handles all the SMTP transmission stuff like i. e. TLS and authentication.
+If you ever need more clarity or help on testing, please ask a question in the 
+[Github forum](https://github.com/wneessen/go-mail/discussions) or on 
+[Discord](https://discord.gg/dbfQyC4s)/[Slack](https://gophers.slack.com).
 
-```go
-	client, err := mail.NewClient("smtp.example.com", mail.WithSMTPAuth(mail.SMTPAuthPlain),
-		mail.WithUsername("my_username"), mail.WithPassword("extremely_secret_pass"))
-	if err != nil {
-		log.Fatalf("failed to create mail client: %s", err)
-	}
+### Documentation
 
-```
+While we require proper GoDoc documenation comments in the code, this Wiki is meant as more in-depth documenation
+of features and the project itself.
 
-In this code snippet we connect to the mail server with the hostname `smtp.example.com` and provide the `Client` with a couple of options like the type of SMTP authentication we want to use (`SMTP PLAIN` in this case), and the username and password for the authentication. 
+Since documenattion is hard and the Wiki is still in an incomplete state, any contribution to this is greatly
+appreciated. Features without documentation are condidered "unfinished" to the project, it's as important as the 
+code.
 
-Eventually we instruct our client to deliver the mail.
+### Support
 
-```go
-	if err := client.DialAndSend(message); err != nil {
-		log.Fatalf("failed to send mail: %s", err)
-	}
-```
+A great way to contribute to the project is to help others who are experiencing difficulty. This is normally reported 
+as a issue or as a message on Discord/Slack. Even just clarifying the issue can really help out. Sometimes, when an 
+issue is discussed and gets resolved, we create a guide out of it to help others who face the same issues.
 
-The `DialAndSend()` method takes care of establishing a connection with the server and delivering the mail. You have the option to call the dial and send methods separately as well, but we won't need this in this quick example.
+## Merch
 
-### Conclusion
+Thanks to our wonderful friends at [HelloTux](https://www.hellotux.com) we can offer great go-mail merchandising. All
+merch articles are embroidery to provide the best and most long-lasting quality possible.
 
-That was quite simple, wasn't it? You successfully prepared a mail message and delivered it to the recipient via a 3rd party mail server. go-mail of course can do much more. Check out the in-depth documentation for all the features.
-
-### Full example code
-
-Test on [play.go.dev](https://go.dev/play/p/uISA09ZvBdZ)
-```go
-package main
-
-import (
-	"log"
-
-	"github.com/wneessen/go-mail"
-)
-
-func main() {
-	message := mail.NewMsg()
-	if err := message.From("toni.sender@example.com"); err != nil {
-		log.Fatalf("failed to set From address: %s", err)
-	}
-	if err := message.To("tina.recipient@example.com"); err != nil {
-		log.Fatalf("failed to set To address: %s", err)
-	}
-	message.Subject("This is my first mail with go-mail!")
-	message.SetBodyString(mail.TypeTextPlain, "Do you like this mail? I certainly do!")
-	client, err := mail.NewClient("smtp.example.com", mail.WithSMTPAuth(mail.SMTPAuthPlain),
-		mail.WithUsername("my_username"), mail.WithPassword("extremely_secret_pass"))
-	if err != nil {
-		log.Fatalf("failed to create mail client: %s", err)
-	}
-	if err := client.DialAndSend(message); err != nil {
-		log.Fatalf("failed to send mail: %s", err)
-	}
-}
-```
-
+If you want to support the open source community and represent your favourite Go mail library with some cool drip, check
+out our merch shop at: [https://www.hellotux.com/go-mail](https://www.hellotux.com/go-mail).
