@@ -1,9 +1,15 @@
+# Table of contents
+* [Philosophy](#philosophy)
+* [Reporting a vulnerability](#reporting-a-vulnerability)
+  * [Encryption](#encryption)
+* [Known vulnerabilities](#known-vulnerabilities)
+
 ## Philosophy
 
 Security is high on the priority list for go-mail. We don't claim to be free of bugs, but we do provide automated tests various security aspects. Of course logic bugs can always exist. If you find any security issues, please report it.
 
 
-## Reporting a Vulnerability
+## Reporting a vulnerability
 
 To report (possible) security issues in go-mail, please either send a mail to [security@go-mail.dev](mailto:security@go-mail.dev) or use Github's 
 [private reporting feature](https://github.com/wneessen/go-mail/security/advisories/new). Reports are always welcome. Even if you are not 100% certain that a specific issue you found counts as a security issue, we'd love to hear the details, so we can figure out together if the issue in question needds to be addressed.
