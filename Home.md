@@ -4,6 +4,12 @@
 
 Welcome to the go-mail wiki. On the following pages we provide some insights and documentation to go-mail.
 
+## Table of contents
+* [What is go-mail?](#what-is-go-mail)
+  * [History of go-mail](#history-of-go-mail)
+* [What is go-mail for?](#what-is-go-mail-for)
+* [What features does go-mail's have](#what-features-does-go-mails-have)
+
 ## What is go-mail?
 
 go-mail is an easy to use Go library for formating and sending mails. go-mail follows idiomatic Go style and best practice. It has a small dependency footprint by mainly relying on the Go Standard Library and the Go extended packages. It combines a lot of functionality from the standard library to give easy and convenient access to mail and SMTP related tasks. It works like a programatic email client and provides lots of methods and functionalities you would consider standard in a MUA.
