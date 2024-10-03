@@ -1,2 +1,2 @@
-* [Home](/wiki)
-* [Security](/wiki/Security)
+* [Home](https://github.com/wneessen/go-mail/wiki)
+* [Security](https://github.com/wneessen/go-mail/wiki/Security)
