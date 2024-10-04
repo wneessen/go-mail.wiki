@@ -152,4 +152,4 @@ prepared messages in one go by providing the whole slice of messages to
 > [!NOTE]
 > You might want to use 
 > [`Client.DialAndSendWithContext`](https://pkg.go.dev/github.com/wneessen/go-mail#Client.DialAndSendWithContext)
-> instead, in case your application already makes use of ´context.Context`.
+> instead, in case your application already makes use of `context.Context`.
