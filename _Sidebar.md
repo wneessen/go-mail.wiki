@@ -6,7 +6,7 @@
   * [Sending your frist mail](https://github.com/wneessen/go-mail/wiki/Getting-started#sending-your-first-mail)
 * Code Examples
   * [Simple Mailer Example](https://github.com/wneessen/go-mail/wiki/Simple-Mailer-Example)
-  * [Provider Examples](https://github.com/wneessen/go-mail/wiki/Provider-Examples.md)
+  * [Provider Examples](https://github.com/wneessen/go-mail/wiki/Provider-Examples)
   * [Bulk Mailer](https://github.com/wneessen/go-mail/wiki/Bulk-Mailer-Example)
 * [Community Guide](https://github.com/wneessen/go-mail/wiki/Community-Guide)
   * [Resources](https://github.com/wneessen/go-mail/wiki/Community-Guide#resources)
