@@ -3,7 +3,7 @@
 * [Getting Started](https://github.com/wneessen/go-mail/wiki/Getting-started)
   * [Requirements](https://github.com/wneessen/go-mail/wiki/Getting-started#requirements)
   * [Installation](https://github.com/wneessen/go-mail/wiki/Getting-started#installation)
-  * [Sending your frist mail](https://github.com/wneessen/go-mail/wiki/Getting-started#sending-your-first-mail)
+  * [Sending your first mail](https://github.com/wneessen/go-mail/wiki/Getting-started#sending-your-first-mail)
 * Code Examples
   * [Simple Mailer Example](https://github.com/wneessen/go-mail/wiki/Simple-Mailer-Example)
   * [Provider Examples](https://github.com/wneessen/go-mail/wiki/Provider-Examples)
