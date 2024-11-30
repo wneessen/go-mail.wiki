@@ -4,6 +4,7 @@ They are meant to give you a starting template for the `Client` part of go-mail 
 ### Provider list
 - [GMail/Google Mail](#gmailgoogle-mail)
 - [Apple/iCloud Mail](#appleicloud-mail)
+- [ProtonMail](#protonmail)
 
 ## GMail/Google Mail
 
@@ -74,6 +75,41 @@ func main() {
 	username := "your.address@icloud.com"
 	password := "<app password>"
 	client, err := mail.NewClient("smtp.mail.me.com", mail.WithTLSPortPolicy(mail.TLSMandatory),
+		mail.WithSMTPAuth(mail.SMTPAuthPlain), mail.WithUsername(username), mail.WithPassword(password))	
+	if err != nil {
+		fmt.Printf("failed to create mail client: %s\n", err)
+		os.Exit(1)
+	}
+
+	message := mail.NewMsg()
+	// Your message-specific code here
+	if err = client.DialAndSend(message); err != nil {
+		fmt.Printf("failed to send mail: %s\n", err)
+		os.Exit(1)
+	}
+}
+```
+
+## ProtonMail
+
+### Authentication Token
+ProtonMail requires dedicated authentication tokens for each mail address. The token is used as password for the user authentication. You can generate your tokens on this page: [https://account.proton.me/u/0/mail/imap-smtp](https://account.proton.me/u/0/mail/imap-smtp) (More information here: [https://proton.me/support/smtp-submission](https://proton.me/support/smtp-submission))
+
+### Client example code
+```go
+package main
+
+import (
+	"fmt"
+	"os"
+
+	"github.com/wneessen/go-mail"
+)
+
+func main() {
+	username := "your.address@proton.me"
+	password := "<SMTP token>"
+	client, err := mail.NewClient("smtp.protonmail.ch", mail.WithTLSPortPolicy(mail.TLSMandatory),
 		mail.WithSMTPAuth(mail.SMTPAuthPlain), mail.WithUsername(username), mail.WithPassword(password))	
 	if err != nil {
 		fmt.Printf("failed to create mail client: %s\n", err)
