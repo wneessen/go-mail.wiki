@@ -1,5 +1,9 @@
-On this page, we provide some simple code examples that work for various different well known mail providers. 
+On this page, we provide some simple code examples that work for various different well-known mail providers. 
 They are meant to give you a starting template for the `Client` part of go-mail for these mail providers.
+
+### Provider list
+- [GMail/Google Mail](#gmailgoogle-mail)
+- [Apple/iCloud Mail](#appleicloud-mail)
 
 ## GMail/Google Mail
 
