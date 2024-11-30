@@ -43,3 +43,44 @@ func main() {
 	}
 }
 ```
+
+## Apple/iCloud Mail
+
+### LOGIN/PLAIN auth
+This example shows how to configure the `Client` to use with Google Mail/Gmail. GMail supports either `PLAIN` 
+as well as `LOGIN` auth. Since PLAIN auth is the more standarized authentication method, we will make use of
+it in here, but basically they are interchangable.
+
+### App-Password
+Apple by default requires a so called "App password". This app password is used as password for the authentication. 
+You can manage your app passwords on this page: [https://account.apple.com/account/manage](https://account.apple.com/account/manage) (Click "App-Specific Passwords" in the lower-right corner)
+
+### Client example code
+```go
+package main
+
+import (
+	"fmt"
+	"os"
+
+	"github.com/wneessen/go-mail"
+)
+
+func main() {
+	username := "your.address@icloud.com"
+	password := "<app password>"
+	client, err := mail.NewClient("smtp.mail.me.com", mail.WithTLSPortPolicy(mail.TLSMandatory),
+		mail.WithSMTPAuth(mail.SMTPAuthPlain), mail.WithUsername(username), mail.WithPassword(password))	
+	if err != nil {
+		fmt.Printf("failed to create mail client: %s\n", err)
+		os.Exit(1)
+	}
+
+	message := mail.NewMsg()
+	// Your message-specific code here
+	if err = client.DialAndSend(message); err != nil {
+		fmt.Printf("failed to send mail: %s\n", err)
+		os.Exit(1)
+	}
+}
+```
