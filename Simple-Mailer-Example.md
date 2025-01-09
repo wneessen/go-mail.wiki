@@ -34,6 +34,7 @@ func main() {
 		log.Fatalf("failed to deliver mail: %s", err)
 	}
 	log.Printf("Test mail successfully delivered.")
+}
 ```
 
 This example will send a very basic test mail from `toni@tester.com` to `tina@recipient.org`.
