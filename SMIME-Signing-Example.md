@@ -54,6 +54,6 @@ Check out that page for detailed explanations.
 
 The main differences to the Simple Mailer Example are, that we load our TLS certificate from a
 X.509 RSA private-/public keypair in the first few lines of code. Later, when our message is composed,
-we initialize the S/MIME signing using the `Msg.SignWithTLSCertifcate` method and provide our imported
-keypair as parameter. This makes sure, once the mail is rendered during the delivery process, that the
-mail is S/MIME signed before it's sent out.
+we initialize the S/MIME signing using the [`Msg.SignWithTLSCertifcate`](https://pkg.go.dev/github.com/wneessen/go-mail#Msg.SignWithTLSCertificate) 
+method and provide our imported keypair as parameter. This makes sure, once the mail is rendered during the 
+delivery process, that the mail is S/MIME signed before it's sent out.
