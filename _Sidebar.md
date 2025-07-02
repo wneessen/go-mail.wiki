@@ -9,6 +9,7 @@
   * [Provider Examples](https://github.com/wneessen/go-mail/wiki/Provider-Examples)
   * [Bulk Mailer](https://github.com/wneessen/go-mail/wiki/Bulk-Mailer-Example)
   * [S/MIME Signing Example](https://github.com/wneessen/go-mail/wiki/SMIME-Signing-Example)
+  * [NTLM Authentication](https://github.com/wneessen/go-mail/wiki/NTLM-Auth)
 * [Community Guide](https://github.com/wneessen/go-mail/wiki/Community-Guide)
   * [Resources](https://github.com/wneessen/go-mail/wiki/Community-Guide#resources)
   * [Contributing](https://github.com/wneessen/go-mail/wiki/Community-Guide#contributing)
