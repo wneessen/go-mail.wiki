@@ -32,7 +32,7 @@ func main() {
 	if err != nil {
 		log.Fatalf("failed to create SOCKS5 proxy: %s", err)
 	}
-	client, err := mail.NewClient("smtp.example.com", mail.WithSMTPAuth(mail.SMTPAuthPlain),
+	client, err := mail.NewClient("smtp.example.com", mail.WithSMTPAuth(mail.SMTPAuthAutoDiscover),
 		mail.WithUsername("my_username"), mail.WithPassword("extremely_secret_pass"),
 		mail.WithDialContextFunc(func(_ context.Context, network, addr string) (net.Conn, error) {
 			return dialer.Dial(network, addr)

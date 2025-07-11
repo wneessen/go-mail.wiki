@@ -105,7 +105,7 @@ func main() {
 
 	// Deliver the mails via SMTP
 	client, err := mail.NewClient("smtp.example.com",
-		mail.WithSMTPAuth(mail.SMTPAuthPlain), mail.WithTLSPortPolicy(mail.TLSMandatory),
+		mail.WithSMTPAuth(mail.SMTPAuthAutoDiscover), mail.WithTLSPortPolicy(mail.TLSMandatory),
 		mail.WithUsername(os.Getenv("SMTP_USER")), mail.WithPassword(os.Getenv("SMTP_PASS")),
 	)
 	if err := client.DialAndSend(messages...); err != nil {

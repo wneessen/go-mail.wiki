@@ -115,7 +115,7 @@ func main() {
 	}
 	message.Subject("This is my first mail with go-mail!")
 	message.SetBodyString(mail.TypeTextPlain, "Do you like this mail? I certainly do!")
-	client, err := mail.NewClient("smtp.example.com", mail.WithSMTPAuth(mail.SMTPAuthPlain),
+	client, err := mail.NewClient("smtp.example.com", mail.WithSMTPAuth(mail.SMTPAuthAutoDiscover),
 		mail.WithUsername("my_username"), mail.WithPassword("extremely_secret_pass"))
 	if err != nil {
 		log.Fatalf("failed to create mail client: %s", err)

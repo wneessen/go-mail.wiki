@@ -34,7 +34,7 @@ func main() {
 	username := "your.address@googlemail.com"
 	password := "<app password>"
 	client, err := mail.NewClient("smtp.gmail.com", mail.WithTLSPortPolicy(mail.TLSMandatory),
-		mail.WithSMTPAuth(mail.SMTPAuthPlain), mail.WithUsername(username), mail.WithPassword(password))	
+		mail.WithSMTPAuth(mail.SMTPAuthAutoDiscover), mail.WithUsername(username), mail.WithPassword(password))	
 	if err != nil {
 		fmt.Printf("failed to create mail client: %s\n", err)
 		os.Exit(1)
@@ -75,7 +75,7 @@ func main() {
 	username := "your.address@icloud.com"
 	password := "<app password>"
 	client, err := mail.NewClient("smtp.mail.me.com", mail.WithTLSPortPolicy(mail.TLSMandatory),
-		mail.WithSMTPAuth(mail.SMTPAuthPlain), mail.WithUsername(username), mail.WithPassword(password))	
+		mail.WithSMTPAuth(mail.SMTPAuthAutoDiscover), mail.WithUsername(username), mail.WithPassword(password))	
 	if err != nil {
 		fmt.Printf("failed to create mail client: %s\n", err)
 		os.Exit(1)
@@ -110,7 +110,7 @@ func main() {
 	username := "your.address@proton.me"
 	password := "<SMTP token>"
 	client, err := mail.NewClient("smtp.protonmail.ch", mail.WithTLSPortPolicy(mail.TLSMandatory),
-		mail.WithSMTPAuth(mail.SMTPAuthPlain), mail.WithUsername(username), mail.WithPassword(password))	
+		mail.WithSMTPAuth(mail.SMTPAuthAutoDiscover), mail.WithUsername(username), mail.WithPassword(password))	
 	if err != nil {
 		fmt.Printf("failed to create mail client: %s\n", err)
 		os.Exit(1)

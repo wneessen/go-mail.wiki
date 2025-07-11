@@ -24,7 +24,7 @@ func main() {
 
 	// Deliver the mails via SMTP
 	client, err := mail.NewClient("smtp.example.com",
-		mail.WithSMTPAuth(mail.SMTPAuthPlain), mail.WithTLSPortPolicy(mail.TLSMandatory),
+		mail.WithSMTPAuth(mail.SMTPAuthAutoDiscover), mail.WithTLSPortPolicy(mail.TLSMandatory),
 		mail.WithUsername(os.Getenv("SMTP_USER")), mail.WithPassword(os.Getenv("SMTP_PASS")),
 	)
 	if err != nil {
@@ -70,8 +70,8 @@ This method requires the hostname of mail server we want to connect to, as well 
 The option functions we provide are as following:
 * [`mail.WithSMTPAuth()`](https://pkg.go.dev/github.com/wneessen/go-mail#WithSMTPAuth): Telling the client we want to 
   perform SMTP authentication. To be more specific we provide 
-  [`mail.SMTPAuthPlain`](https://pkg.go.dev/github.com/wneessen/go-mail#SMTPAuthPlain) as argument, to indicate that
-  `PLAIN` is the desired authentication mechanism.
+  [`mail.SMTPAuthAutoDiscover`](https://pkg.go.dev/github.com/wneessen/go-mail#SMTPAuthAutoDiscover) as argument, to indicate that
+  we'd like go-mail to select the strongest supported (by the mail server) authentication mechanism.
 * [`mail.WithTLSPortPolicy()`](https://pkg.go.dev/github.com/wneessen/go-mail#WithTLSPortPolicy): telling the client to 
   use the provided TLSPolicy, The correct port is automatically set. In our case we use 
   [`mail.TLSMandatory`](https://pkg.go.dev/github.com/wneessen/go-mail#TLSMandatory) instructing the `Client` that we
