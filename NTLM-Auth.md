@@ -1,5 +1,5 @@
 > [!IMPORTANT]
-> As of v0.8.0, go-mail natively supports NTLMv2. You can simply enable by using the `mail.WithSMTPAuth(mail.SMTPAuthNTLM)` option.
+> As of v0.8.0, go-mail natively supports NTLMv2. You can simply enable it by using the `mail.WithSMTPAuth(mail.SMTPAuthNTLM)` option.
 
 Out of the box, go-mail does not support NTML authentication but we do support custom authentication
 methods that satisfy the [`smtp.Auth`](https://pkg.go.dev/net/smtp#Auth) interface.
