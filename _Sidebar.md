@@ -10,7 +10,7 @@
   * [Bulk Mailer](https://github.com/wneessen/go-mail/wiki/Bulk-Mailer-Example)
   * [S/MIME Signing Example](https://github.com/wneessen/go-mail/wiki/SMIME-Signing-Example)
   * [SOCKS5 Proxy Example](https://github.com/wneessen/go-mail/wiki/SOCKS5-Proxy-Example)
-  * [NTLM Authentication](https://github.com/wneessen/go-mail/wiki/NTLM-Auth)
+  * [NTLM Authentication Example](https://github.com/wneessen/go-mail/wiki/NTLM-Auth-Example)
   * [Error Registry Handlers](https://github.com/wneessen/go-mail/wiki/Error-Registry)
 * [Community Guide](https://github.com/wneessen/go-mail/wiki/Community-Guide)
   * [Resources](https://github.com/wneessen/go-mail/wiki/Community-Guide#resources)
