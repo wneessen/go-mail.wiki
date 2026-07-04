@@ -5,6 +5,7 @@ Test on [play.go.dev](https://go.dev/play/p/wjHP36DhCYD)
 package main
 
 import (
+	"context"
 	"log"
 	"os"
 
@@ -12,6 +13,9 @@ import (
 )
 
 func main() {
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	
 	message := mail.NewMsg()
 	if err := message.From("toni@tester.com"); err != nil {
 		log.Fatalf("failed to set FROM address: %s", err)
@@ -30,7 +34,7 @@ func main() {
 	if err != nil {
 		log.Fatalf("failed to create new mail delivery client: %s", err)
 	}
-	if err := client.DialAndSend(message); err != nil {
+	if err := client.DialAndSendWithContext(ctx, message); err != nil {
 		log.Fatalf("failed to deliver mail: %s", err)
 	}
 	log.Printf("Test mail successfully delivered.")
